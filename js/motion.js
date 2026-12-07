@@ -182,6 +182,7 @@
     reveal(document.querySelector('.footer'), '.footer > *', { y: 12, stagger: .18 });
 
         // ===== Texto surgindo suavemente ao rolar =====
+       // ===== Texto surgindo suavemente ao rolar =====
     const textTweens = [];
     const splitWords = el => {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
@@ -192,7 +193,7 @@
       const words = [];
       nodes.forEach(node => {
         const fragment = document.createDocumentFragment();
-        // Divide só em espaços comuns, preservando &nbsp; (não quebra palavras ligadas)
+        // Divide só em espaços comuns, preservando &nbsp;
         node.textContent.split(/([ \t\n\r]+)/).forEach(part => {
           if (!part) return;
           if (/^[ \t\n\r]+$/.test(part)) {
@@ -210,60 +211,122 @@
       });
       return words;
     };
-    const wordReveal = (el, options, start) => {
+
+    // Textos que surgem palavra por palavra (esquerda -> direita)
+    const wordTargets = gsap.utils.toArray([
+      '.projects .section-heading h2',
+      '.about-copy h2',
+      '.about-copy > p:not(.eyebrow)',
+      '.process .section-heading h2',
+      '.contact h2',
+      '.contact-bottom p',
+      '.project-description'
+    ].join(','));
+
+    // Desliga as animações antigas desses elementos para não haver conflito
+    wordTargets.forEach(el => {
+      gsap.killTweensOf(el);
+      gsap.set(el, { clearProps: 'opacity,transform' });
+    });
+
+    wordTargets.forEach(el => {
       const words = splitWords(el);
       if (!words.length) return;
-      const animation = gsap.fromTo(words,
-        { y: options.y, opacity: 0, filter: `blur(${options.blur}px)` },
+      const heading = el.matches('h2');
+      const tween = gsap.fromTo(words,
         {
+          x: small() ? -10 : -18,
+          y: heading ? 22 : 10,
+          opacity: 0,
+          filter: `blur(${heading ? 8 : 5}px)`
+        },
+        {
+          x: 0,
           y: 0,
           opacity: 1,
           filter: 'blur(0px)',
-          duration: options.duration,
-          stagger: options.stagger,
+          duration: heading ? .9 : .7,
+          stagger: heading ? .09 : .022,
           ease: 'power3.out',
           clearProps: 'filter',
-          scrollTrigger: { trigger: el, start, once: true, invalidateOnRefresh: true }
+          scrollTrigger: { trigger: el, start: heading ? 'top 85%' : 'top 88%', once: true }
         }
       );
-      textTweens.push(animation);
-      entrances.push({ container: el, animation });
-    };
-    const splitHeadings = gsap.utils.toArray('.projects .section-heading h2, .about-copy h2, .process .section-heading h2, .contact h2');
-    splitHeadings.forEach(el => wordReveal(el, {
-      y: small() ? 18 : 30, blur: 6, duration: .9, stagger: .07
-    }, 'top 88%'));
-    const splitParagraphs = gsap.utils.toArray('.about-copy > p:not(.eyebrow), .project-description, .contact-bottom p');
-    splitParagraphs.forEach(el => wordReveal(el, {
-      y: 10, blur: 4, duration: .6, stagger: .018
-    }, 'top 90%'));
+      textTweens.push(tween);
+      entrances.push({ container: el, animation: tween });
+    });
+
+    // Textos curtos: surgem como bloco, também da esquerda
     const blockTexts = gsap.utils.toArray([
       '.project-info .mono',
       '.project-info h3',
-      '.process .section-heading .eyebrow',
-      '.process-grid h3',
-      '.process-grid p'
+      '.process .section-heading .eyebrow'
     ].join(','));
     blockTexts.forEach(el => {
-      const animation = gsap.fromTo(el,
-        { y: small() ? 14 : 22, opacity: 0, filter: 'blur(6px)' },
+      const tween = gsap.fromTo(el,
+        { x: small() ? -10 : -16, y: 10, opacity: 0, filter: 'blur(6px)' },
         {
+          x: 0,
           y: 0,
           opacity: 1,
           filter: 'blur(0px)',
           duration: .95,
           ease: 'power2.out',
           clearProps: 'filter',
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true, invalidateOnRefresh: true }
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true }
         }
       );
-      textTweens.push(animation);
-      entrances.push({ container: el, animation });
+      textTweens.push(tween);
+      entrances.push({ container: el, animation: tween });
     });
+
+        // ===== Hero: textos surgindo da esquerda para a direita =====
+    const heroEls = gsap.utils.toArray('.hero h1 > span, .hero-bottom p');
+    const heroH1Words = gsap.utils.toArray('.hero h1 > span').flatMap(span => splitWords(span));
+    const heroTextWords = splitWords(document.querySelector('.hero-bottom p'));
+    const wordFrom = (x, y, blur) => ({ x, y, opacity: 0, filter: `blur(${blur}px)` });
+    const wordTo = (duration, stagger) => ({
+      x: 0, y: 0, opacity: 1, filter: 'blur(0px)',
+      duration, stagger, ease: 'power3.out', clearProps: 'filter'
+    });
+    const heroTl = gsap.timeline({ delay: .2 });
+    heroTl
+      .fromTo('.hero-top > *', { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: .9, stagger: .15, ease: 'power3.out' }, 0)
+      .fromTo(heroH1Words, wordFrom(small() ? -12 : -20, 18, 8), wordTo(1, .08), .2)
+      .fromTo('.hero-skills > span', { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: .7, stagger: .045, ease: 'power3.out' }, 1.2)
+      .fromTo(heroTextWords, wordFrom(-12, 8, 5), wordTo(.8, .035), 1.7)
+      .fromTo('.hero-actions', { x: -18, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: 'power3.out' }, 2.3);
+    textTweens.push(heroTl);
+
+    // ===== Processo: colunas surgindo devagar, da esquerda para a direita =====
+    const processCols = gsap.utils.toArray('.process-grid > div');
+    processCols.forEach(col => {
+      gsap.killTweensOf(col);
+      gsap.set(col, { clearProps: 'opacity,transform' });
+    });
+    const buildProcessCol = (tl, col, at) => {
+      const title = splitWords(col.querySelector('h3'));
+      const text = splitWords(col.querySelector('p'));
+      tl.fromTo(col, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: 'power2.out' }, at)
+        .fromTo(title, wordFrom(-18, 10, 6), wordTo(.9, .12), at + .25)
+        .fromTo(text, wordFrom(-14, 8, 5), wordTo(.9, .05), at + .7);
+    };
+    if (small()) {
+      processCols.forEach(col => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: col, start: 'top 88%', once: true } });
+        buildProcessCol(tl, col, 0);
+        textTweens.push(tl);
+      });
+    } else {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '.process-grid', start: 'top 85%', once: true } });
+      processCols.forEach((col, i) => buildProcessCol(tl, col, i * 1.1));
+      textTweens.push(tl);
+    }
+
     const textCleanup = () => {
       textTweens.forEach(tween => { tween.scrollTrigger?.kill(); tween.kill(); });
       document.querySelectorAll('.gs-word').forEach(span => span.replaceWith(span.textContent));
-      [...splitHeadings, ...splitParagraphs].forEach(el => el.normalize());
+      wordTargets.forEach(el => el.normalize());
       gsap.set(blockTexts, { clearProps: 'opacity,transform,filter' });
     };
 
