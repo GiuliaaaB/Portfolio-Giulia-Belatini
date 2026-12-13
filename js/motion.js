@@ -144,12 +144,12 @@
       duration: 1
     });
     reveal(document.querySelector('.about-copy'), '.about-copy > *', {
-      x: () => small() ? 0 : 22,
-      y: () => small() ? 10 : 0,
-      duration: 1.15,
-      stagger: .28,
-      ease: 'sine.out'
-    });
+    x: () => small() ? 0 : 22,
+    y: () => small() ? 10 : 0,
+    duration: 1.15,
+    stagger: .28,
+    ease: 'sine.out'
+    });;
     reveal(document.querySelector('.process-grid'), '.process-grid > div', {
       y: () => small() ? 10 : 16,
       duration: 1.15,
@@ -205,18 +205,15 @@
       return words;
     };
 
-    // Textos que surgem palavra por palavra (esquerda -> direita)
     const wordTargets = gsap.utils.toArray([
       '.projects .section-heading h2',
       '.about-copy h2',
-      '.about-copy > p:not(.eyebrow)',
       '.process .section-heading h2',
       '.contact h2',
       '.contact-bottom p',
       '.project-description'
     ].join(','));
 
-    // Desliga as animações antigas desses elementos para não haver conflito
     wordTargets.forEach(el => {
       gsap.killTweensOf(el);
       gsap.set(el, { clearProps: 'opacity,transform' });
@@ -274,7 +271,29 @@
       textTweens.push(tween);
       entrances.push({ container: el, animation: tween });
     });
+  
+    const aboutParagraphs = gsap.utils.toArray('.about-copy > p:not(.eyebrow)');
 
+  if (aboutParagraphs.length) {
+    const aboutTextAnimation = gsap.fromTo(aboutParagraphs,
+      { y: 18, opacity: 0, filter: 'blur(5px)' },
+      {
+        y: 0,
+        opacity: 1,
+        filter: 'blur(0px)',
+        duration: 1,
+        stagger: .4,
+        ease: 'power2.out',
+        clearProps: 'filter',
+        scrollTrigger: {
+          trigger: '.about-copy',
+          start: 'top 85%',
+          once: true
+        }
+      }
+    );
+    textTweens.push(aboutTextAnimation);
+  }
     const wordFrom = (x, y, blur) => ({ x, y, opacity: 0, filter: `blur(${blur}px)` });
     const wordTo = (duration, stagger) => ({
       x: 0, y: 0, opacity: 1, filter: 'blur(0px)',
