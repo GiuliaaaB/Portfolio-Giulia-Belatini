@@ -9,12 +9,6 @@
   const media = gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const small = () => window.innerWidth <= 700;
-    const intro = gsap.timeline({ defaults: { ease: 'power2.out' } });
-    intro.fromTo('.hero-top > *', { y: 12 }, { y: 0, duration: .8, stagger: .12 })
-      .fromTo('.hero h1 > span', { y: () => small() ? 20 : 36 }, { y: 0, duration: 1.05, stagger: .16 }, .15)
-      .fromTo('.hero-skills > span', { y: 9 }, { y: 0, duration: .65, stagger: .055 }, .55)
-      .fromTo('.orb-scene', { scale: .94 }, { scale: 1, duration: 1.1 }, .25)
-      .fromTo('.hero-bottom > *', { y: 15 }, { y: 0, duration: .85, stagger: .12 }, .7);
     const sectionTransition = gsap.timeline({
       scrollTrigger: {
         trigger: '.ticker',
@@ -68,6 +62,7 @@
       }, .18);
     const entrances = [];
     const reveal = (container, targets, options = {}, start = 'top 105%') => {
+      if (!container || container.getBoundingClientRect().top < window.innerHeight) return;
       const { x = 0, y = () => small() ? 16 : 28, scale = 1, ...timing } = options;
       const animation = gsap.fromTo(targets, { x, y, scale, opacity: 0 }, {
         x: 0,
@@ -230,6 +225,7 @@
     });
 
     wordTargets.forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
       const words = splitWords(el);
       if (!words.length) return;
       const heading = el.matches('h2');
@@ -263,6 +259,7 @@
       '.process .section-heading .eyebrow'
     ].join(','));
     blockTexts.forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
       const tween = gsap.fromTo(el,
         { x: small() ? -10 : -16, y: 10, opacity: 0, filter: 'blur(6px)' },
         {
@@ -280,23 +277,11 @@
       entrances.push({ container: el, animation: tween });
     });
 
-        // ===== Hero: textos surgindo da esquerda para a direita =====
-    const heroEls = gsap.utils.toArray('.hero h1 > span, .hero-bottom p');
-    const heroH1Words = gsap.utils.toArray('.hero h1 > span').flatMap(span => splitWords(span));
-    const heroTextWords = splitWords(document.querySelector('.hero-bottom p'));
     const wordFrom = (x, y, blur) => ({ x, y, opacity: 0, filter: `blur(${blur}px)` });
     const wordTo = (duration, stagger) => ({
       x: 0, y: 0, opacity: 1, filter: 'blur(0px)',
       duration, stagger, ease: 'power3.out', clearProps: 'filter'
     });
-    const heroTl = gsap.timeline({ delay: .2 });
-    heroTl
-      .fromTo('.hero-top > *', { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: .9, stagger: .15, ease: 'power3.out' }, 0)
-      .fromTo(heroH1Words, wordFrom(small() ? -12 : -20, 18, 8), wordTo(1, .08), .2)
-      .fromTo('.hero-skills > span', { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: .7, stagger: .045, ease: 'power3.out' }, 1.2)
-      .fromTo(heroTextWords, wordFrom(-12, 8, 5), wordTo(.8, .035), 1.7)
-      .fromTo('.hero-actions', { x: -18, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: 'power3.out' }, 2.3);
-    textTweens.push(heroTl);
 
     // ===== Processo: colunas surgindo devagar, da esquerda para a direita =====
     const processCols = gsap.utils.toArray('.process-grid > div');

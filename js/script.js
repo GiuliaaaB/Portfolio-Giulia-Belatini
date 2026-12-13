@@ -74,12 +74,14 @@
   const startMotion = () => {
     if (reducedMotion.matches) return;
     Promise.all([loadScript('vendor/gsap.min.js'), loadScript('vendor/ScrollTrigger.min.js')])
-      .then(() => loadScript('motion.js?v=20261128-10'))
+      .then(() => loadScript('motion.js?v=20261213-1'))
       .catch(() => { /* Content remains visible if optional animation scripts fail. */ });
   };
-  // Give the initial render and essential controls priority over decorative motion.
-  requestAnimationFrame(() => {
-    if ('requestIdleCallback' in window) requestIdleCallback(startMotion, { timeout: 1500 });
-    else setTimeout(startMotion, 100);
-  });
+  // As animações só carregam na primeira interação, sem disputar o carregamento inicial.
+  const events = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+  const onFirstInteraction = () => {
+    events.forEach(type => window.removeEventListener(type, onFirstInteraction));
+    startMotion();
+  };
+  events.forEach(type => window.addEventListener(type, onFirstInteraction, { passive: true }));
 })();
