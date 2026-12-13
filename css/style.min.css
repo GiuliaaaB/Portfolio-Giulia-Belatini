@@ -4,3 +4,38 @@
 /* Further reduced hero phrase and orb on all viewports */.hero h1{font-size:clamp(28px,3.4vw,54px)}.orb{width:190px;height:190px}.orb>span{font-size:72px;letter-spacing:-8px}.orb-star{font-size:44px}.orbit{width:330px;height:140px}.orbit-two{width:290px;height:200px}.orbit-three{width:320px;height:175px}@media(max-width:1050px){.hero h1{font-size:clamp(27px,4vw,44px)}.orb{width:165px;height:165px}.orb>span{font-size:62px;letter-spacing:-7px}.orb-star{font-size:38px}.orbit{width:285px;height:120px}.orbit-two{width:250px;height:170px}.orbit-three{width:275px;height:150px}}@media(max-width:700px){.hero h1{font-size:clamp(26px,6.5vw,40px)}.orb{width:140px;height:140px}.orb>span{font-size:52px;letter-spacing:-6px}.orb-star{font-size:32px}.orbit{width:245px;height:100px}.orbit-two{width:215px;height:145px}.orbit-three{width:235px;height:125px}}
 /* Slightly smaller hero typography, skill chips and orb at every viewport */.hero h1{font-size:clamp(26px,3.2vw,48px)}.hero-skills>span{font-size:11px;padding:5px 9px}.hero-bottom p{font-size:clamp(18px,1.6vw,23px)}.orb{width:174px;height:174px}.orb>span{font-size:66px;letter-spacing:-7px}.orb-star{font-size:40px}.orbit{width:305px;height:130px}.orbit-two{width:270px;height:185px}.orbit-three{width:295px;height:160px}@media(max-width:1050px){.hero h1{font-size:clamp(25px,3.7vw,40px)}.orb{width:150px;height:150px}.orb>span{font-size:56px;letter-spacing:-6px}.orb-star{font-size:35px}.orbit{width:265px;height:112px}.orbit-two{width:230px;height:155px}.orbit-three{width:255px;height:138px}}@media(max-width:700px){.hero h1{font-size:clamp(24px,6vw,36px)}.hero-skills>span{font-size:12px;padding:5px 9px}.hero-bottom p{font-size:clamp(16px,4.4vw,18px)}.orb{width:128px;height:128px}.orb>span{font-size:48px;letter-spacing:-5px}.orb-star{font-size:30px}.orbit{width:225px;height:92px}.orbit-two{width:195px;height:132px}.orbit-three{width:215px;height:114px}}
 /* Larger technology tags in hero */.hero-skills>span{font-size:13px;padding:6px 11px}@media(max-width:700px){.hero-skills>span{font-size:14px;padding:7px 12px}}
+.case-performance-content{text-align:center}}.case-performance{scroll-margin-top:110px;padding-top:48px;padding-bottom:70px;border-top:1px solid var(--line)}.case-performance-heading{margin-bottom:28px}.case-performance-heading h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;margin:0}.case-performance-heading p{color:var(--muted);margin:8px 0 0}.case-performance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.case-performance-grid figure{margin:0;min-width:0}.case-performance-grid img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}@media(max-width:700px){.case-performance{padding:36px 24px 48px}.case-performance-grid{grid-template-columns:1fr;gap:20px}.case-performance-heading{text-align:center}}
+/* Botões: "Acessar site" e "Desempenho" lado a lado */
+.case-page .case-action-links{display:flex;flex-basis:100%;width:100%;align-items:center;gap:10px}
+.case-page .case-action-links .project-site-link{min-width:0;white-space:normal;text-align:center}
+.case-page .case-action-links .project-site-link[target="_blank"]{flex-shrink:0;white-space:nowrap}
+
+/* Seção de desempenho ocupando a largura toda do layout */
+.case-layout>.case-performance{grid-column:1 / -1;width:100%;min-width:0;max-width:none;margin:0;padding:48px 0 40px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.case-layout>.case-performance .case-performance-heading{margin:0 0 28px}
+.case-layout>.case-performance .case-performance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+
+@media(max-width:900px){
+  .case-layout>.case-performance .case-performance-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+@media(max-width:700px){
+  .case-page .case-action-links{display:grid;grid-template-columns:auto minmax(0,auto);justify-content:center}
+  .case-page .case-action-links .case-photos-link{grid-column:1 / -1;justify-self:center}
+  .case-layout>.case-performance{padding:32px 0 24px;text-align:center}
+}
+
+.case-layout>.case-performance{padding:20px clamp(16px,3vw,40px);text-align:center;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,var(--paper-secondary),#ffdfec55)}
+.case-layout>.case-performance .case-performance-heading{margin-bottom:32px}
+.case-performance-heading::after{content:"";display:block;width:56px;height:4px;margin:16px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--pink),var(--lilac))}
+
+.case-layout>.case-performance figure{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 12px 30px #302A3514;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+.case-layout>.case-performance figure img{display:block;width:103.4%;max-width:none;height:auto;margin:0 0 0 -1.7%;padding:0;border:0;border-radius:0}
+
+@media(hover:hover){
+  .case-layout>.case-performance figure:hover{z-index:2;transform:scale(1.08);border-color:var(--lilac);box-shadow:0 24px 55px #302A3533;cursor:zoom-in}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .case-layout>.case-performance figure{transition:none}
+}
