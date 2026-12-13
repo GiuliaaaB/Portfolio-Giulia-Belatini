@@ -75,9 +75,8 @@
     if (reducedMotion.matches) return;
     Promise.all([loadScript('vendor/gsap.min.js'), loadScript('vendor/ScrollTrigger.min.js')])
       .then(() => loadScript('motion.js?v=20261213-1'))
-      .catch(() => { /* Content remains visible if optional animation scripts fail. */ });
+      .catch(() => {  });
   };
-  // As animações só carregam na primeira interação, sem disputar o carregamento inicial.
   const events = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
   const onFirstInteraction = () => {
     events.forEach(type => window.removeEventListener(type, onFirstInteraction));

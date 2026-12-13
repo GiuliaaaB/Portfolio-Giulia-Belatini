@@ -15,7 +15,6 @@
         start: () => {
           const tickerTop = document.querySelector('.ticker').getBoundingClientRect().top + window.scrollY;
           if (small()) return Math.max(1, tickerTop - window.innerHeight * .96);
-          // Keep the hero fully visible through the first scroll on tall screens.
           return Math.max(window.innerHeight * .2, tickerTop - window.innerHeight * .6);
         },
         end: () => small() ? 'bottom 38%' : `+=${Math.max(280, window.innerHeight * .45)}`,
@@ -177,7 +176,6 @@
     reveal(document.querySelector('.footer'), '.footer > *', { y: 12, stagger: .18 });
 
         // ===== Texto surgindo suavemente ao rolar =====
-       // ===== Texto surgindo suavemente ao rolar =====
     const textTweens = [];
     const splitWords = el => {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
