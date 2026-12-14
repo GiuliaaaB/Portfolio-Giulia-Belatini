@@ -993,6 +993,8 @@ h2{font-size:clamp(32px,3.8vw,60px)}
 @media(max-width:700px){.hero h1{font-size:clamp(24px,6vw,36px)}.hero-skills>span{font-size:12px;padding:5px 9px}.hero-bottom p{font-size:clamp(16px,4.4vw,18px)}.orb{width:128px;height:128px}.orb>span{font-size:48px;letter-spacing:-5px}.orb-star{font-size:30px}.orbit{width:225px;height:92px}.orbit-two{width:195px;height:132px}.orbit-three{width:215px;height:114px}}
 .hero-skills>span{font-size:13px;padding:6px 11px}
 @media(max-width:700px){.hero-skills>span{font-size:14px;padding:7px 12px}}
+@media(max-width:700px){.hero-title{row-gap:0;padding-bottom:0}.hero-skills{margin-top:8px;gap:6px}.hero-skills>span{font-size:11px;padding:4px 8px}.orb-scene{height:250px;margin-top:0}.hero-bottom{padding-top:32px}}
+@media(max-width:400px){.hero-skills{margin-top:14px;gap:5px}.hero-skills>span{font-size:10px;padding:4px 7px}}
 
 .case-performance{scroll-margin-top:110px;padding-top:48px;padding-bottom:70px;border-top:1px solid var(--line)}
 .case-performance-heading,.case-performance-content{margin-bottom:24px}
