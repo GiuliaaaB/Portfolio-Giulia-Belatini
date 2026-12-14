@@ -1016,3 +1016,5 @@ h2{font-size:clamp(32px,3.8vw,60px)}
 .case-performance-grid figure{margin:0;min-width:0}
 .case-performance-grid img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
 @media(max-width:700px){.case-performance{padding:36px 24px 48px}.case-performance-grid{grid-template-columns:1fr;gap:20px}.case-performance-heading{text-align:center}}
+
+@media(max-width:700px){.hero-skills{margin-top:20px}.orb-scene{height:170px;margin-top:24px}.hero-bottom{padding-top:32px}}
